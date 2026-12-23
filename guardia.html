@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Guardia - Las Aralias</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/guardia.css">
+</head>
+
+<body>
+    <header>
+        <h1>Condominio Las Aralias</h1>
+        <p>Panel del Guardia</p>
+    </header>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <span class="navbar-brand">Guardia</span>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navGuardia">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navGuardia">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('inicio')">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('turnos')">Mis Turnos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('visitantes')">Visitantes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('paquetes')">Paquetes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('vehiculos')">Vehículos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('eventos')">Eventos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('espacios')">Espacios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('residentes')">Residentes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('residencias')">Residencias</a></li>
+                </ul>
+                <a href="index.html" class="nav-link" style="color:#f0a0a0;">Cerrar sesion</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <section id="inicio" class="seccion activa">
+            <h2>Bienvenido, Guardia</h2>
+            <p>Resumen del dia de hoy</p>
+            <div class="resumen-inicio">
+                <div class="tarjeta-resumen"><h3>--</h3><p>Guardias activos</p></div>
+                <div class="tarjeta-resumen"><h3>--</h3><p>Paquetes pendientes</p></div>
+                <div class="tarjeta-resumen"><h3>--</h3><p>Eventos registrados</p></div>
+                <div class="tarjeta-resumen"><h3>--</h3><p>Vehículos registrados</p></div>
+            </div>
+            <h3>Ultimas visitas del dia</h3>
+            <table>
+                <thead><tr><th>Visitante</th><th>Residencia</th><th>Fecha ingreso</th><th>Estado</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <section id="turnos" class="seccion">
+            <h2>Mis Turnos y Horarios</h2>
+            <input type="text" class="buscador-tabla" placeholder="🔍 Buscar en tabla...">
+            <table>
+                <thead><tr><th>Guardia</th><th>Fecha</th><th>Horario</th><th>Estado</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <section id="visitantes" class="seccion">
+            <h2>Visitantes</h2>
+            <div class="contenedor-principal">
+                <div class="bloque-tabla">
+                    <input type="text" class="buscador-tabla" placeholder="🔍 Buscar en tabla...">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th><th>Residencia</th><th>Fecha Ingreso</th>
+                                <th>Fecha Salida</th><th>Estado</th><th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="bloque-formulario">
+                    <h3>Registrar Visitante</h3>
+                    <form id="form-visitante">
+                        <label>Cédula</label>
+                        <input type="text" placeholder="Ej: 1-1234-5678">
+
+                        <label>Nombre completo</label>
+                        <input type="text" placeholder="Nombre del visitante">
+
+                        <label>Residencia que visita</label>
+                        <select><option value="">-- Seleccione --</option></select>
+
+                        <label>Rol</label>
+                        <select><option value="">-- Seleccione --</option></select>
+
+                        <label>Fecha y hora de ingreso</label>
+                        <input type="text" placeholder="Ej: 2026-03-05 08:00">
+
+                        <label>Fecha y hora de salida</label>
+                        <input type="text" placeholder="Ej: 2026-03-05 10:00 (opcional)">
+
+                        <label>Estado</label>
+                        <select><option value="">-- Seleccione --</option></select>
+
+                        <button type="submit">Guardar</button>
+                        <button type="button" class="btn-limpiar">Limpiar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="paquetes" class="seccion">
+            <h2>Paquetes</h2>
+            <div class="contenedor-principal">
+                <div class="bloque-tabla">
+                    <input type="text" class="buscador-tabla" placeholder="🔍 Buscar en tabla...">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Persona</th><th>Residencia</th><th>Fecha Ingreso</th>
+                                <th>Fecha Entrega</th><th>Estado</th><th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="bloque-formulario">
+                    <h3>Registrar Paquete</h3>
+                    <form id="form-paquete">
+                        <label>Persona que recibe</label>
+                        <select><option value="">-- Seleccione --</option></select>
+                        <label>Residencia destino</label>
+                        <select><option value="">-- Seleccione --</option></select>
+                        <label>Fecha de ingreso</label>
+                        <input type="text" placeholder="Ej: 2026-03-05">
+                        <label>Fecha de entrega (opcional)</label>
+                        <input type="text" placeholder="Ej: 2026-03-06">
+                        <label>Estado</label>
+                        <select><option value="">-- Seleccione --</option></select>
+                        <button type="submit">Guardar</button>
+                        <button type="button" class="btn-limpiar">Limpiar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="vehiculos" class="seccion">
+            <h2>Vehiculos</h2>
+
+            <div class="tabs-seccion">
+                <button class="tab-btn activo" onclick="cambiarTabVehiculos('residentes')">🏠 Vehiculos de Residentes</button>
+                <button class="tab-btn"        onclick="cambiarTabVehiculos('visitas')">👤 Vehiculos de Visitas</button>
+            </div>
+
+            <div id="tab-veh-residentes" class="tab-contenido activo">
+                <div class="contenedor-principal">
+                    <div class="bloque-tabla">
+                        <input type="text" class="buscador-tabla" placeholder="🔍 Buscar en tabla..." data-tabla="tabla-veh-residentes">
+                        <table id="tabla-veh-residentes">
+                            <thead>
+                                <tr>
+                                    <th>Placa</th><th>Descripcion</th><th>Residente</th>
+                                    <th>Estado</th><th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="bloque-formulario">
+                        <h3>Registrar Vehiculo de Residente</h3>
+                        <form id="form-vehiculo-residente">
+                            <label>Placa</label>
+                            <input type="text" placeholder="Ej: ABC-123">
+
+                            <label>Descripcion</label>
+                            <input type="text" placeholder="Ej: Toyota Corolla gris">
+
+                            <label>Residente dueno</label>
+                            <select id="sel-veh-res-persona"><option value="">-- Seleccione --</option></select>
+
+                            <label>Estado</label>
+                            <select id="sel-veh-res-estado"><option value="">-- Seleccione --</option></select>
+
+                            <button type="submit">Guardar</button>
+                            <button type="button" class="btn-limpiar">Limpiar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-veh-visitas" class="tab-contenido">
+                <div class="contenedor-principal">
+                    <div class="bloque-tabla">
+                        <input type="text" class="buscador-tabla" placeholder="🔍 Buscar en tabla..." data-tabla="tabla-veh-visitas">
+                        <table id="tabla-veh-visitas">
+                            <thead>
+                                <tr>
+                                    <th>Placa</th><th>Descripcion</th><th>Visitante</th>
+                                    <th>Estado</th><th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="bloque-formulario">
+                        <h3>Registrar Vehiculo de Visitante</h3>
+                        <form id="form-vehiculo-visita">
+                            <label>Placa</label>
+                            <input type="text" placeholder="Ej: XYZ-789">
+
+                            <label>Descripcion del vehiculo</label>
+                            <input type="text" placeholder="Ej: Honda Civic rojo">
+
+                            <label>Visitante (persona)</label>
+                            <select id="sel-veh-vis-persona"><option value="">-- Seleccione --</option></select>
+
+                            <label>Estado</label>
+                            <select id="sel-veh-vis-estado"><option value="">-- Seleccione --</option></select>
+
+                            <button type="submit">Guardar</button>
+                            <button type="button" class="btn-limpiar">Limpiar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="eventos" class="seccion">
+            <h2>Eventos / Incidentes</h2>
+            <div class="contenedor-principal">
+                <div class="bloque-tabla">
+                    <input type="text" class="buscador-tabla" placeholder="🔍 Buscar en tabla...">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Descripcion</th><th>Tipo</th><th>Fecha</th>
+                                <th>Estado</th><th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="bloque-formulario">
+                    <h3>Registrar Evento</h3>
+                    <form id="form-evento">
+                        <label>Descripcion</label>
+                        <textarea placeholder="Describa el evento o incidente"></textarea>
+
+                        <label>Tipo de evento</label>
+                        <select><option value="">-- Seleccione --</option></select>
+
+                        <label>Fecha del evento</label>
+                        <input type="text" placeholder="Ej: 2026-03-05">
+
+                        <label>Estado</label>
+                        <select><option value="">-- Seleccione --</option></select>
+
+                        <button type="submit">Guardar</button>
+                        <button type="button" class="btn-limpiar">Limpiar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="espacios" class="seccion">
+            <h2>Espacios del Condominio</h2>
+            <div class="contenedor-principal">
+                <div class="bloque-tabla">
+                    <input type="text" class="buscador-tabla" placeholder="🔍 Buscar en tabla...">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Número de Espacio</th><th>Nombre</th><th>Descripcion</th>
+                                <th>Estado</th><th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="bloque-formulario">
+                    <h3>Registrar Espacio</h3>
+                    <form id="form-espacio">
+                        <label>Nombre del espacio</label>
+                        <input type="text" placeholder="Ej: Parqueo Residencial">
+                        <label>Descripcion</label>
+                        <textarea placeholder="Ej: Espacio asignado a residencias"></textarea>
+                        <label>Estado</label>
+                        <select><option value="">-- Seleccione --</option></select>
+                        <button type="submit">Guardar</button>
+                        <button type="button" class="btn-limpiar">Limpiar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="residentes" class="seccion">
+            <h2>Residentes</h2>
+            <input type="text" class="buscador-tabla" placeholder="🔍 Buscar en tabla...">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th><th>Apellido Paterno</th><th>Apellido Materno</th>
+                        <th>Telefono</th><th>Residencia</th><th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <section id="residencias" class="seccion">
+            <h2>Residencias</h2>
+            <input type="text" class="buscador-tabla" placeholder="🔍 Buscar en tabla...">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Número de casa</th><th>Monto Alquiler</th><th>Monto Mantenimiento</th>
+                        <th>Tipo de Pago</th><th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Proyecto de Lenguajes de Base de Datos</p>
+    </footer>
+
+    <script src="js/guardia.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

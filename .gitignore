@@ -1,0 +1,9 @@
+.env
+wallet*/
+Wallet*/
+*.sso
+*.p12
+*.ora
+*.jks
+*.pem
+*.log

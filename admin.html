@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrador - Las Aralias</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <header>
+        <h1>Condominio Las Aralias</h1>
+        <p>Panel del Administrador</p>
+    </header>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <span class="navbar-brand">Admin</span>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navAdmin">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navAdmin">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('inicio')">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('guardias')">Guardias</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('residentes')">Residentes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('residencias')">Residencias</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('visitantes')">Visitantes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('paquetes')">Paquetes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('facturas')">Facturas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('servicios')">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('eventos')">Eventos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('vehiculos')">Vehículos</a></li>
+                </ul>
+                <a href="index.html" class="nav-link" style="color:#f0a0a0;">Cerrar sesión</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <section id="inicio" class="seccion activa">
+            <h2>Bienvenido, Administrador</h2>
+            <p>Resumen general del sistema</p>
+            <div class="resumen-inicio">
+                <div class="tarjeta-resumen"><h3>--</h3><p>Guardias activos</p></div>
+                <div class="tarjeta-resumen"><h3>--</h3><p>Residentes</p></div>
+                <div class="tarjeta-resumen"><h3>--</h3><p>Residencias</p></div>
+                <div class="tarjeta-resumen"><h3>--</h3><p>Paquetes pendientes</p></div>
+                <div class="tarjeta-resumen"><h3>--</h3><p>Eventos activos</p></div>
+                <div class="tarjeta-resumen"><h3>--</h3><p>Facturas pendientes</p></div>
+            </div>
+            <h3>Últimos eventos registrados</h3>
+            <table>
+                <thead><tr><th>Descripción</th><th>Tipo</th><th>Fecha</th><th>Estado</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <section id="guardias" class="seccion">
+            <h2>Guardias</h2>
+            <div class="contenedor-principal">
+                <div class="bloque-tabla">
+                    <input type="text" class="buscador-tabla" placeholder="🔍 Buscar en tabla...">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th><th>Apellidos</th><th>Teléfono</th>
+                                <th>Correo</th><th>Usuario</th><th>Estado</th>
+                                <th>Turnos</th><th>Reportes</th><th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="bloque-formulario">
+                    <h3>Agregar Guardia</h3>
+                    <form>
+                        <label>Cédula</label>
+                        <input type="text" placeholder="Ej: 1-1234-5678">
+                        <label>Nombre</label>
+                        <input type="text" placeholder="Nombre">
+                        <label>Apellido Paterno</label>
+                        <input type="text" placeholder="Apellido Paterno">
+                        <label>Apellido Materno</label>
+                        <input type="text" placeholder="Apellido Materno">
+                        <label>Teléfono</label>
+                        <input type="text" placeholder="Ej: 8888-0000">
+                        <label>Correo</label>
+                        <input type="text" placeholder="correo@ejemplo.com">
+                        <label>Usuario <small>(para inicio de sesión)</small></label>
+                        <input type="text" placeholder="Nombre de usuario">
+                        <label>Contraseña <small>(dejar vacío para no cambiar al editar)</small></label>
+                        <input type="password" placeholder="Contraseña">
+                        <label>Estado</label>
+                        <select><option value="">-- Seleccione --</option></select>
+                        <button type="submit">Guardar</button>
+                        <button type="button" class="btn-limpiar">Limpiar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="residentes" class="seccion">
+            <h2>Residentes</h2>
+            <div class="contenedor-principal">
+                <div class="bloque-tabla">
+                    <input type="text" class="buscador-tabla" placeholder="🔍 Buscar en tabla...">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th><th>Apellidos</th><th>Teléfono</th>
+                                <th>Correo</th><th>Residencia</th><th>Estado</th>
+                                <th>Facturas</th><th>Activas</th><th>Vehículos</th><th>Visitas</th><th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="bloque-formulario">
+                    <h3>Agregar Residente</h3>
+                    <form>
+                        <label>Cédula</label>
+                        <input type="text" placeholder="Ej: 1-1234-5678">
+                        <label>Nombre</label>
+                        <input type="text" placeholder="Nombre">
+                        <label>Apellido Paterno</label>
+                        <input type="text" placeholder="Apellido Paterno">
+                        <label>Apellido Materno</label>
+                        <input type="text" placeholder="Apellido Materno">
+                        <label>Teléfono</label>
+                        <input type="text" placeholder="Ej: 8888-0000">
+                        <label>Correo</label>
+                        <input type="text" placeholder="correo@ejemplo.com">
+                        <label>Residencia</label>
+                        <select id="sel-residencia-residente">
+                            <option value="">-- Seleccione --</option>
+                        </select>
+                        <label>Estado</label>
+                        <select><option value="">-- Seleccione --</option></select>
+                        <button type="submit">Guardar</button>
+                        <button type="button" class="btn-limpiar">Limpiar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="residencias" class="seccion">
+            <h2>Residencias</h2>
+            <div class="contenedor-principal">
+                <div class="bloque-tabla">
+                    <input type="text" class="buscador-tabla" placeholder="🔍 Buscar en tabla...">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Número de casa</th><th>Monto Alquiler</th><th>Monto Mantenimiento</th>
+                                <th>Tipo de Pago</th><th>Estado</th><th>Residentes</th><th>Paquetes</th><th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="bloque-formulario">
+                    <h3>Agregar Residencia</h3>
+                    <form>
+                        <label>Monto Alquiler (₡)</label>
+                        <input type="number" placeholder="Ej: 350000">
+                        <label>Monto Mantenimiento (₡)</label>
+                        <input type="number" placeholder="Ej: 25000">
+                        <label>Tipo de Pago</label>
+                        <select><option value="">-- Seleccione --</option></select>
+                        <label>Estado</label>
+                        <select><option value="">-- Seleccione --</option></select>
+                        <button type="submit">Guardar</button>
+                        <button type="button" class="btn-limpiar">Limpiar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="visitantes" class="seccion">
+            <h2>Visitantes</h2>
+            <input type="text" class="buscador-tabla" placeholder="🔍 Buscar en tabla...">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th><th>Rol</th><th>Residencia</th>
+                        <th>Fecha Ingreso</th><th>Fecha Salida</th><th>Estado</th><th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <section id="paquetes" class="seccion">
+            <h2>Paquetes</h2>
+            <input type="text" class="buscador-tabla" placeholder="🔍 Buscar en tabla...">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Persona</th><th>Residencia</th><th>Fecha Ingreso</th>
+                        <th>Fecha Entrega</th><th>Estado</th><th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <section id="facturas" class="seccion">
+            <h2>Facturas y Pagos</h2>
+            <div class="stats-panel">
+                <div class="stats-bloque" id="stats-por-estado">
+                    <h4 class="stats-titulo">📋 Por Estado</h4>
+                    <p style="color:#aaa">Cargando...</p>
+                </div>
+                <div class="stats-bloque" id="stats-por-tipo-pago">
+                    <h4 class="stats-titulo">🗓️ Por Tipo de Pago</h4>
+                    <p style="color:#aaa">Cargando...</p>
+                </div>
+                <div class="stats-bloque" id="stats-por-forma-pago">
+                    <h4 class="stats-titulo">💳 Por Forma de Pago</h4>
+                    <p style="color:#aaa">Cargando...</p>
+                </div>
+            </div>
+            <div class="contenedor-principal">
+                <div class="bloque-tabla">
+                    <input type="text" class="buscador-tabla" placeholder="🔍 Buscar en tabla...">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha</th><th>Descripcion</th><th>Persona</th>
+                                <th>Tipo de Pago</th><th>Forma de Pago</th><th>Estado</th><th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="bloque-formulario">
+                    <h3>Agregar Factura</h3>
+                    <form>
+                        <label>Fecha</label>
+                        <input type="text" placeholder="Ej: 2026-03-05">
+                        <label>Descripción</label>
+                        <input type="text" placeholder="Ej: Cuota mensual Marzo">
+                        <label>Persona</label>
+                        <select><option value="">-- Seleccione --</option></select>
+                        <label>Tipo de Pago</label>
+                        <select><option value="">-- Seleccione --</option></select>
+                        <label>Forma de Pago</label>
+                        <select><option value="">-- Seleccione --</option></select>
+                        <label>Estado</label>
+                        <select><option value="">-- Seleccione --</option></select>
+                        <button type="submit">Guardar</button>
+                        <button type="button" class="btn-limpiar">Limpiar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="servicios" class="seccion">
+            <h2>Servicios</h2>
+
+            <div class="stats-panel">
+                <div class="stats-bloque" style="flex:1">
+                    <h4 class="stats-titulo">🔧 Servicios por Tipo</h4>
+                    <div id="stats-servicios-tipo">
+                        <p style="color:#aaa">Cargando...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contenedor-principal">
+                <div class="bloque-tabla">
+                    <input type="text" class="buscador-tabla" placeholder="🔍 Buscar en tabla...">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Descripcion</th><th>Tipo de Servicio</th><th>Fecha de Salida</th>
+                                <th>Personas</th><th>Estado</th><th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="bloque-formulario">
+                    <h3>Agregar Servicio</h3>
+                    <form>
+                        <label>Descripción</label>
+                        <textarea placeholder="Ej: Plomería zona norte"></textarea>
+                        <label>Tipo de Servicio</label>
+                        <select><option value="">-- Seleccione --</option></select>
+                        <label>Persona que realiza el servicio</label>
+                        <select><option value="">-- Seleccione (opcional) --</option></select>
+                        <label>Fecha de Salida</label>
+                        <input type="text" placeholder="Ej: 2026-03-10">
+                        <label>Estado</label>
+                        <select><option value="">-- Seleccione --</option></select>
+                        <button type="submit">Guardar</button>
+                        <button type="button" class="btn-limpiar">Limpiar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="eventos" class="seccion">
+            <h2>Eventos / Incidentes</h2>
+            <div class="stats-panel">
+                <div class="stats-bloque" style="flex:1">
+                    <h4 class="stats-titulo">📅 Eventos por Tipo</h4>
+                    <div id="stats-eventos-tipo">
+                        <p style="color:#aaa">Cargando...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contenedor-principal">
+                <div class="bloque-tabla">
+                    <input type="text" class="buscador-tabla" placeholder="🔍 Buscar en tabla...">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Descripcion</th><th>Tipo</th><th>Fecha</th><th>Estado</th><th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="bloque-formulario">
+                    <h3>Agregar Evento</h3>
+                    <form>
+                        <label>Descripción</label>
+                        <textarea placeholder="Describa el evento o incidente"></textarea>
+                        <label>Tipo</label>
+                        <select><option value="">-- Seleccione --</option></select>
+                        <label>Fecha</label>
+                        <input type="text" placeholder="Ej: 2026-03-05">
+                        <label>Estado</label>
+                        <select><option value="">-- Seleccione --</option></select>
+                        <button type="submit">Guardar</button>
+                        <button type="button" class="btn-limpiar">Limpiar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="vehiculos" class="seccion">
+            <h2>Vehículos</h2>
+            <input type="text" class="buscador-tabla" placeholder="🔍 Buscar en tabla...">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Placa</th><th>Descripción</th><th>Residente</th>
+                        <th>Estado</th><th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Proyecto de Lenguajes de Base de Datos</p>
+    </footer>
+
+    <script src="js/admin.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
